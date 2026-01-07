@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Clínica - Gestão de Pacientes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>Clínica Médica</h1>
+
+  <div class="form" id="formulario">
+    <input id="nome" placeholder="Nome Completo">
+    <input id="documento" placeholder="CPF ou RG">
+    <input id="data_nascimento" type="date">
+    <select id="estado_civil">
+      <option value="">Estado Civil</option>
+      <option>Solteiro(a)</option><option>Casado(a)</option>
+      <option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option>
+    </select>
+    
+    <input id="cep" placeholder="CEP" onblur="buscarCEP()">
+    <input id="endereco" placeholder="Logradouro">
+    <input id="numero" placeholder="Nº">
+    <input id="complemento" placeholder="Complemento (Ap, Bloco...)">
+    
+    <input id="bairro" placeholder="Bairro">
+    <input id="cidade" placeholder="Cidade">
+    <select id="estado">
+      <option value="">UF</option>
+      <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+      <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+      <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+      <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+      <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+      <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+      <option>SP</option><option>SE</option><option>TO</option>
+    </select>
+    <input id="email" placeholder="E-mail">
+    
+    <input id="celular" placeholder="Celular">
+    <input id="telefone" placeholder="Telefone Fixo">
+    <input id="nome_mae" placeholder="Nome da Mãe" style="grid-column: span 2;">
+
+    <textarea id="observacoes" placeholder="Observações médicas ou gerais..." rows="3" style="grid-column: 1 / -1;"></textarea>
+    
+    <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 15px; margin-top: 10px;">
+        <button id="btnAcao" onclick="cadastrar()">Cadastrar Paciente</button>
+        <button id="btnCancelar" class="hidden" onclick="cancelarEdicao()" style="background:#6b7280">Cancelar</button>
+    </div>
+  </div>
+
+  <h2>Pacientes Cadastrados</h2>
+  <input type="text" id="inputBusca" placeholder="🔍 Pesquisar por nome ou documento..." onkeyup="filtrar()">
+  <ul id="lista"></ul>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-content">
+    <h2>Ficha do Paciente</h2>
+    <table class="tabela-detalhes">
+      <tbody id="detalhes"></tbody>
+    </table>
+    <div style="display: flex; justify-content: center; margin-top: 20px;">
+        <button onclick="fecharModal()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
