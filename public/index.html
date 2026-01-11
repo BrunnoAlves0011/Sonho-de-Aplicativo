@@ -2,13 +2,15 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Clínica - Gestão de Pacientes</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js"></script>
 </head>
 <body>
 
 <div class="container">
-  <h1>Clínica Médica</h1>
+  <h1>🏥 Clínica Médica</h1>
 
   <div class="form" id="formulario">
     <input id="nome" placeholder="Nome Completo">
@@ -37,37 +39,35 @@
       <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
       <option>SP</option><option>SE</option><option>TO</option>
     </select>
-    <input id="email" placeholder="E-mail">
+    <input id="email" placeholder="E-mail" type="email">
     
     <input id="celular" placeholder="Celular">
     <input id="telefone" placeholder="Telefone Fixo">
     <input id="nome_mae" placeholder="Nome da Mãe" style="grid-column: span 2;">
 
-    <textarea id="observacoes" placeholder="Observações médicas ou gerais..." rows="3" style="grid-column: 1 / -1;"></textarea>
+    <textarea id="observacoes" placeholder="Observações médicas ou gerais..." rows="3"></textarea>
     
     <div style="grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 15px; margin-top: 10px;">
         <button id="btnAcao" onclick="cadastrar()">Cadastrar Paciente</button>
-        <button id="btnCancelar" class="hidden" onclick="cancelarEdicao()" style="background:#6b7280">Cancelar</button>
+        <button id="btnCancelar" class="hidden" onclick="cancelarEdicao()">Cancelar</button>
     </div>
   </div>
 
-  <h2>Pacientes Cadastrados</h2>
+  <h2>📋 Pacientes Cadastrados</h2>
   <input type="text" id="inputBusca" placeholder="🔍 Pesquisar por nome ou documento..." onkeyup="filtrar()">
   <ul id="lista"></ul>
 </div>
 
 <div id="modal" class="modal hidden">
   <div class="modal-content">
-    <h2>Ficha do Paciente</h2>
+    <h2>📄 Ficha do Paciente</h2>
     <table class="tabela-detalhes">
       <tbody id="detalhes"></tbody>
     </table>
     <div style="display: flex; justify-content: center; margin-top: 20px;">
-        <button onclick="fecharModal()">Fechar</button>
+        <button onclick="fecharModal()" class="btn-acao btn-visualizar">Fechar</button>
     </div>
   </div>
 </div>
-
-<script src="script.js"></script>
 </body>
 </html>

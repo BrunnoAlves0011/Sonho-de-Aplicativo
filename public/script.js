@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const lista = document.getElementById('lista');
 const modal = document.getElementById('modal');
 const detalhes = document.getElementById('detalhes');
@@ -11,15 +13,22 @@ async function carregar() {
     const pacientes = await res.json();
     lista.innerHTML = '';
 
+    if (pacientes.length === 0) {
+        lista.innerHTML = '<div class="empty-state"><p style="font-size: 18px;">Nenhum paciente cadastrado</p></div>';
+        return;
+    }
+
     pacientes.forEach(p => {
         const li = document.createElement('li');
         li.innerHTML = `
-            <span onclick="visualizar(${p.id})">
-                ${p.nome} <small>(${p.documento})</small>
-            </span>
-            <div>
-                <button onclick='prepararEdicao(${JSON.stringify(p)})' style="background:#4a90e2; margin-right:5px">Editar</button>
-                <button onclick="deletar(${p.id})" style="background:#ef4444">Excluir</button>
+            <div class="paciente-info" onclick="visualizar(${p.id})" style="cursor: pointer;">
+                <div class="paciente-nome">${p.nome}</div>
+                <div class="paciente-detalhes">Doc: ${p.documento} ${p.celular ? '| Tel: ' + p.celular : ''}</div>
+            </div>
+            <div class="acoes">
+                <button class="btn-acao btn-visualizar" onclick="visualizar(${p.id})">Ver</button>
+                <button class="btn-acao btn-editar" onclick='prepararEdicao(${JSON.stringify(p)})'>Editar</button>
+                <button class="btn-acao btn-excluir" onclick="deletar(${p.id})">Excluir</button>
             </div>
         `;
         lista.appendChild(li);
@@ -100,7 +109,7 @@ function prepararEdicao(p) {
 
     btnAcao.innerText = "Salvar Alterações";
     btnCancelar.classList.remove('hidden');
-    window.scrollTo(0, 0);
+    window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function cancelarEdicao() {
@@ -125,16 +134,34 @@ async function visualizar(id) {
         <tr><td>Complemento</td><td>${p.complemento || '-'}</td></tr>
         <tr><td>Bairro</td><td>${p.bairro}</td></tr>
         <tr><td>Cidade</td><td>${p.cidade} - ${p.estado}</td></tr>
+        <tr><td>CEP</td><td>${p.cep}</td></tr>
         <tr><td>Email</td><td>${p.email}</td></tr>
         <tr><td>Celular</td><td>${p.celular}</td></tr>
+        <tr><td>Telefone</td><td>${p.telefone || '-'}</td></tr>
         <tr><td>Nome da Mãe</td><td>${p.nome_mae}</td></tr>
+        <tr><td>Estado Civil</td><td>${p.estado_civil || '-'}</td></tr>
         <tr><td>Nascimento</td><td>${formatarData(p.data_nascimento)}</td></tr>
         <tr><td>Observações</td><td>${p.observacoes || '-'}</td></tr>
     `;
     modal.classList.remove('hidden');
 }
 
-function fecharModal() { modal.classList.add('hidden'); }
+function fecharModal() { 
+    modal.classList.add('hidden'); 
+}
+
+async function deletar(id) {
+    if (!confirm('Deseja realmente excluir este paciente?')) return;
+    
+    const res = await fetch(`/api/pacientes/${id}`, { method: 'DELETE' });
+    
+    if (res.ok) {
+        alert('Paciente excluído!');
+        carregar();
+    } else {
+        alert('Erro ao excluir paciente');
+    }
+}
 
 async function buscarCEP() {
     const cep = document.getElementById('cep').value.replace(/\D/g, '');
@@ -148,5 +175,11 @@ async function buscarCEP() {
         document.getElementById('estado').value = data.uf;
     }
 }
+
+modal.addEventListener('click', function(e) {
+    if (e.target === this) {
+        fecharModal();
+    }
+});
 
 carregar();
